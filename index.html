@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Elo</title>
+<meta name="theme-color" content="#10131A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="global-loader"></div>
+
+<!-- SPLASH -->
+<section id="scr-splash" class="screen">
+  <svg width="72" height="72" viewBox="0 0 100 100" style="margin-bottom:18px">
+    <circle cx="38" cy="50" r="24" fill="#2F5CFF"/>
+    <circle cx="62" cy="50" r="24" fill="none" stroke="#2F5CFF" stroke-width="7"/>
+  </svg>
+  <p style="font-size:28px;font-weight:700;margin:0;letter-spacing:.5px;font-family:'Space Grotesk',sans-serif">Elo</p>
+  <p style="font-size:13px;opacity:.75;margin:6px 0 0">O elo entre você e o próximo sim.</p>
+  <p style="font-size:11px;opacity:.5;margin:14px 0 0;text-transform:uppercase;letter-spacing:1px">CRM de Prospecção</p>
+</section>
+
+<!-- LOGIN -->
+<section id="scr-password" class="screen">
+  <div style="min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+    <svg width="56" height="56" viewBox="0 0 100 100" style="margin-bottom:18px">
+      <circle cx="38" cy="50" r="24" fill="#10131A"/>
+      <circle cx="62" cy="50" r="24" fill="none" stroke="#10131A" stroke-width="7"/>
+    </svg>
+    <p style="font-size:20px;font-weight:700;margin:0 0 2px;font-family:'Space Grotesk',sans-serif">Elo</p>
+    <p class="label" style="margin:0 0 22px" id="auth-subtitle">Entre com seu acesso de vendedor</p>
+    <form id="form-password" style="width:100%">
+      <div class="field" id="auth-name-field" style="display:none;text-align:left">
+        <label class="label">Nome do vendedor</label>
+        <input class="input" type="text" id="auth-name-input" placeholder="Seu nome">
+      </div>
+      <div class="field" style="text-align:left">
+        <label class="label">URL do Apps Script</label>
+        <input class="input" type="url" id="auth-script-url" placeholder="https://script.google.com/macros/s/.../exec" required>
+      </div>
+      <div class="field" style="text-align:left">
+        <label class="label">Login</label>
+        <input class="input" type="text" id="auth-login-input" placeholder="seu.login" autocomplete="username" required>
+      </div>
+      <div class="field" style="text-align:left">
+        <label class="label">Senha</label>
+        <input class="input" type="password" id="password-input" placeholder="Digite sua senha" autocomplete="current-password" required>
+      </div>
+      <p class="label" id="password-error" style="display:none;color:var(--red);margin-top:8px"></p>
+      <button class="btn btn-primary" id="btn-auth-submit" type="submit" style="margin-top:8px">Entrar</button>
+    </form>
+    <button class="btn btn-ghost" id="btn-first-access" type="button" style="margin-top:10px">Primeiro acesso nesta planilha</button>
+  </div>
+</section>
+
+<!-- BOAS-VINDAS -->
+<section id="scr-welcome" class="screen">
+  <div style="min-height:80vh;display:flex;flex-direction:column;justify-content:center;text-align:center">
+    <p style="font-size:22px;font-weight:700;margin:0 0 10px">Grandes negócios começam com uma conversa.</p>
+    <p class="label" style="margin:0 0 26px">A próxima ligação pode mudar seu mês.</p>
+    <button class="btn btn-primary" data-goto="identification">Começar</button>
+  </div>
+</section>
+
+<!-- IDENTIFICAÇÃO -->
+<section id="scr-identification" class="screen">
+  <div class="topbar"><h1>Vamos te conhecer</h1></div>
+  <form id="form-identification">
+    <div class="field"><label class="label">Nome do vendedor</label>
+      <input class="input" name="nome" required placeholder="Seu nome"></div>
+    <div class="field"><label class="label">Meta diária de ligações</label>
+      <input class="input" name="metaLigacoes" type="number" required value="80"></div>
+    <div class="field"><label class="label">Meta diária de reuniões</label>
+      <input class="input" name="metaReunioes" type="number" required value="5"></div>
+    <button class="btn btn-primary" type="submit">Entrar</button>
+  </form>
+</section>
+
+<!-- HOME -->
+<section id="scr-home" class="screen">
+  <div style="display:flex;align-items:center;gap:6px;margin-bottom:14px;opacity:.6">
+    <svg width="16" height="16" viewBox="0 0 100 100"><circle cx="38" cy="50" r="24" fill="#10131A"/><circle cx="62" cy="50" r="24" fill="none" stroke="#10131A" stroke-width="9"/></svg>
+    <span style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase">Elo</span>
+  </div>
+
+  <input type="file" id="avatar-file-input" accept="image/*" style="display:none">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+    <div class="avatar" id="home-avatar" style="cursor:pointer;font-size:16px" title="Toque para trocar a foto">V</div>
+    <div>
+      <p style="font-size:18px;font-weight:700;margin:0"><span id="home-greeting">Bom dia</span>, <span id="home-username">Vendedor</span></p>
+      <p class="label" style="margin:1px 0 0;text-transform:capitalize" id="home-date"></p>
+    </div>
+  </div>
+  <div class="sync-line"><span class="sync-dot"></span><span id="sync-status">Preparando dados locais…</span><button class="sync-button" id="btn-sync-now" type="button">sincronizar</button></div>
+
+  <div class="card" id="home-agenda-summary" style="cursor:pointer" data-goto="agenda"><p class="label">Carregando agenda...</p></div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between" class="label"><span>Ligações</span><span id="calls-label">0 / 0</span></div>
+    <div class="progress"><div id="progress-calls" style="width:0%;background:var(--blue)"></div></div>
+    <div style="display:flex;justify-content:space-between;margin-top:8px" class="label"><span>Reuniões</span><span id="meetings-label">0 / 0</span></div>
+    <div class="progress"><div id="progress-meetings" style="width:0%;background:var(--green)"></div></div>
+  </div>
+
+  <div class="card" id="home-report-summary" style="cursor:pointer" data-goto="reports"><p class="label">Carregando relatório...</p></div>
+
+  <div class="card" id="home-achievement-summary" style="cursor:pointer" data-goto="achievements"><p class="label">Carregando conquistas...</p></div>
+
+  <button class="btn btn-primary btn-lg" data-goto="dialer" style="margin-bottom:12px">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:6px"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+    Continuar ligações
+  </button>
+  <div class="tile-grid">
+    <button class="tile" data-goto="import">
+      <div class="badge" style="background:#E6ECFF"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1638B3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+      <span>Nova lista</span>
+    </button>
+    <button class="tile" data-goto="agenda">
+      <div class="badge" style="background:#FCEFD9"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8A5A0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+      <span>Agenda</span>
+    </button>
+  </div>
+</section>
+
+<!-- MINHAS LISTAS -->
+<section id="scr-lists" class="screen">
+  <div class="topbar"><button class="back-icon" data-goback>←</button><h1>Minhas listas</h1></div>
+  <div id="lists-container"></div>
+  <button class="btn btn-primary" data-goto="import">Nova lista</button>
+</section>
+
+<!-- IMPORTAR -->
+<section id="scr-import" class="screen">
+  <div class="topbar"><button class="back-icon" data-goback>←</button><h1>Importar contatos</h1></div>
+  <form id="form-import">
+    <div class="field"><label class="label">Nome da lista</label>
+      <input class="input" name="listName" required placeholder="Ex: Leads Julho - Sudeste"></div>
+
+    <div class="field">
+      <label class="label">Enviar arquivo (CSV ou Excel)</label>
+      <input class="input" id="import-file" type="file" accept=".csv,.xlsx,.xls" style="padding:10px">
+      <p class="label" id="import-file-info" style="margin-top:6px"></p>
+      <p class="label" style="margin-top:2px">A primeira linha deve ter os nomes das colunas: nome, telefone, empresa, cidade, cargo, observacoes (empresa, cidade, cargo e observacoes são opcionais).</p>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--muted);font-size:12px">
+      <div style="flex:1;height:1px;background:var(--border)"></div>ou cole manualmente<div style="flex:1;height:1px;background:var(--border)"></div>
+    </div>
+
+    <div class="field">
+      <label class="label">Cole os contatos (nome, telefone, empresa, cidade — um por linha)</label>
+      <textarea class="input" name="rawData" style="min-height:90px"
+        placeholder="Marcos Andrade, 31998872211, Construtora Vitale, Belo Horizonte"></textarea>
+    </div>
+    <p class="label">Campos obrigatórios: nome e telefone. Colunas extras são preservadas na planilha.</p>
+    <button class="btn btn-primary" type="submit" id="btn-import-submit">Importar lista</button>
+    <div id="import-progress" style="display:none;margin-top:14px;text-align:center">
+      <span class="spinner" style="border-top-color:var(--blue);border-color:rgba(36,107,253,.2)"></span>
+      <p style="font-size:13px;font-weight:600;margin:8px 0 0" id="import-progress-text">Importando contatos...</p>
+      <p class="label" style="color:var(--red);margin-top:4px">Não feche nem saia do app até essa mensagem sumir.</p>
+    </div>
+  </form>
+</section>
+
+<!-- RESUMO / CONTATOS DA LISTA -->
+<section id="scr-summary" class="screen">
+  <div class="topbar"><button class="back-icon" data-goback>←</button><h1 id="summary-list-name">Lista</h1></div>
+  <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+    <span class="label"><span id="summary-list-count">-</span> contatos</span>
+    <button class="btn btn-ghost" id="btn-reset-list" style="width:auto;padding:6px 10px;color:var(--red)">reiniciar lista</button>
+  </div>
+  <button class="btn btn-primary" data-goto="dialer" style="margin-bottom:12px">Começar/continuar ligações</button>
+  <div id="summary-contacts"></div>
+</section>
+
+<!-- DISCADOR -->
+<section id="scr-dialer" class="screen">
+  <div class="topbar"><button class="back-icon" data-goback>←</button><h1>Discagem</h1>
+    <button class="back-icon" data-goto="home" style="margin-left:auto" title="Ir pra Home">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+    </button>
+  </div>
+  <div class="card" id="dialer-card"></div>
+  <a id="btn-call-now" class="btn btn-primary btn-lg" href="tel:" style="text-decoration:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+    Ligar agora
+  </a>
+  <div style="display:flex;gap:8px;margin-top:6px">
+    <button class="btn btn-ghost" id="btn-undo-skip" style="flex:1" disabled>← Voltar ao anterior</button>
+    <button class="btn btn-ghost" id="btn-skip-contact" style="flex:1">Pular este contato →</button>
+  </div>
+</section>
+
+<!-- REGISTRO DA LIGAÇÃO -->
+<section id="scr-log" class="screen">
+  <div class="topbar"><h1>Como foi a ligação?</h1></div>
+  <form id="form-log">
+    <input type="hidden" name="status" id="selected-status">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+      <span class="status-chip" data-status="Não atendeu">Não atendeu</span>
+      <span class="status-chip" data-status="Caixa postal">Caixa postal</span>
+      <span class="status-chip" data-status="Telefone incorreto">Telefone incorreto</span>
+      <span class="status-chip" data-status="Sem interesse">Sem interesse</span>
+      <span class="status-chip" data-status="Retornar depois">Retornar depois</span>
+      <span class="status-chip" data-status="Reunião agendada">Reunião agendada</span>
+      <span class="status-chip" data-status="Venda realizada">Venda realizada</span>
+      <span class="status-chip" data-status="Outro">Outro</span>
+    </div>
+    <div class="field"><label class="label">Resumo da ligação</label>
+      <textarea class="input" name="resumo" style="min-height:70px"></textarea></div>
+    <div style="display:flex;gap:10px">
+      <div class="field" style="flex:1"><label class="label">Próxima data de retorno</label>
+        <input class="input" name="proximaData" type="date"></div>
+      <div class="field" style="flex:1"><label class="label">Horário</label>
+        <input class="input" name="proximaHora" type="time"></div>
+    </div>
+    <button class="btn btn-success" type="submit">Salvar e próximo</button>
+  </form>
+</section>
+
+<!-- WHATSAPP -->
+<section id="scr-whats" class="screen">
+  <div class="topbar"><h1>Enviar mensagem</h1></div>
+  <p class="label" style="margin:-6px 0 12px">Para <span id="whats-contact-name"></span></p>
+  <div id="whats-templates-container"></div>
+  <button class="btn btn-primary" data-goto="dialer" style="margin-top:8px">Próximo contato</button>
+</section>
+
+<!-- AGENDA -->
+<section id="scr-agenda" class="screen">
+  <div class="topbar"><h1>Agenda de retornos</h1></div>
+  <p class="label" style="margin:-10px 0 12px" id="agenda-summary">Carregando...</p>
+  <div id="agenda-container"></div>
+</section>
+
+<!-- HISTÓRICO -->
+<section id="scr-history" class="screen">
+  <div class="topbar"><button class="back-icon" data-goback>←</button><h1>Histórico</h1></div>
+  <p class="label" style="margin:-6px 0 12px" id="history-contact-name"></p>
+  <div id="history-container"></div>
+</section>
+
+<!-- RELATÓRIOS -->
+<section id="scr-reports" class="screen">
+  <div class="topbar"><button class="back-icon" data-goback>←</button><h1>Relatórios</h1></div>
+  <div style="display:flex;gap:8px;margin-bottom:12px">
+    <span class="status-chip report-tab selected" data-period="daily">Diário</span>
+    <span class="status-chip report-tab" data-period="weekly">Semanal</span>
+    <span class="status-chip report-tab" data-period="monthly">Mensal</span>
+  </div>
+  <div id="reports-container"></div>
+</section>
+
+<!-- CONQUISTAS -->
+<section id="scr-achievements" class="screen">
+  <div class="topbar"><button class="back-icon" data-goback>←</button><h1>Conquistas</h1></div>
+  <div id="achievements-container"></div>
+</section>
+
+<!-- CONFIGURAÇÕES -->
+<section id="scr-settings" class="screen">
+  <div class="topbar"><button class="back-icon" data-goback>←</button><h1>Configurações</h1></div>
+  <form id="form-settings">
+    <div class="field"><label class="label">Nome do vendedor</label>
+      <input class="input" name="nome" id="settings-nome" placeholder="Seu nome"></div>
+    <div class="field"><label class="label">URL do Apps Script (Web App)</label>
+      <input class="input" name="scriptUrl" id="settings-script-url" placeholder="https://script.google.com/macros/s/.../exec"></div>
+    <div class="field"><label class="label">Meta diária de ligações</label>
+      <input class="input" name="metaLigacoes" id="settings-meta-ligacoes" type="number" value="80"></div>
+    <div class="field"><label class="label">Meta diária de reuniões</label>
+      <input class="input" name="metaReunioes" id="settings-meta-reunioes" type="number" value="5"></div>
+    <button class="btn btn-primary" type="submit">Salvar</button>
+  </form>
+
+  <div class="topbar" style="margin-top:28px"><h1>Mensagens do WhatsApp</h1></div>
+  <p class="label" style="margin:-10px 0 12px">Crie os modelos do seu jeito. Ficam salvos só neste aparelho.</p>
+  <div id="settings-wa-templates"></div>
+  <button class="btn btn-secondary" id="btn-add-wa-template" style="margin-bottom:8px">+ novo modelo</button>
+    <button class="btn btn-primary" id="btn-save-wa-templates">Salvar mensagens</button>
+    <button class="btn btn-ghost" id="btn-logout" type="button" style="margin-top:10px;color:var(--red)">Sair deste vendedor</button>
+  </section>
+
+<div class="toast" id="toast"></div>
+
+<nav class="bottom-nav" id="bottom-nav">
+  <button data-goto="home" data-nav="home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+    Home
+  </button>
+  <button data-goto="lists" data-nav="lists">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="20" y2="12"/><line x1="8" y1="18" x2="20" y2="18"/><circle cx="4" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.5" fill="currentColor" stroke="none"/></svg>
+    Listas
+  </button>
+  <button data-goto="agenda" data-nav="agenda">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Agenda
+  </button>
+  <button data-goto="reports" data-nav="reports">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="20" x2="6" y2="12"/><line x1="12" y1="20" x2="12" y2="6"/><line x1="18" y1="20" x2="18" y2="14"/></svg>
+    Relatórios
+  </button>
+  <button data-goto="settings" data-nav="settings">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 008.6 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H2a2 2 0 010-4h.09A1.65 1.65 0 003.6 8.6a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H8a1.65 1.65 0 001-1.51V2a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V8c.23.42.6.74 1.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+    Ajustes
+  </button>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dexie/4.0.8/dexie.min.js"></script>
+<script src="js/db.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
